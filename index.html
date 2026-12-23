@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GameTrek arcade cabinets</title>
+<meta name="description" content="Full-size two-player arcade cabinets, built to order and delivered in South Florida. Rotating screen, live marquee and a phone app included.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0f;--bg2:#111216;--ink:#F5F5F7;--soft:#C4C6CC;--dim:#A4A7AF;--edge:#9297A1;--teal:#1FE0C4;
+--glaze:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 50%),linear-gradient(180deg,#555962,#3D4048 18%,#24262C 60%,#111216)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.preview{background:#1a1c21;color:var(--dim);font-size:13px;text-align:center;padding:7px 12px}
+header{position:sticky;top:0;z-index:5;background:rgba(11,12,15,.86);backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;gap:18px;height:64px}
+header img{height:34px;width:auto}
+nav{display:flex;gap:18px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+@media(max-width:760px){nav .opt{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.main{background:linear-gradient(180deg,#F5F5F7,#C4C6CC);color:#16171b}
+.btn.ghost{background:var(--glaze);color:var(--ink);box-shadow:inset 0 1px 0 rgba(146,151,161,.9)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.tag{font-size:13px;font-weight:700;letter-spacing:2.2px;color:var(--teal);text-transform:uppercase;margin:0 0 10px}
+h1{font-weight:900;font-size:clamp(36px,6vw,58px);line-height:1.04;margin:0 0 16px;letter-spacing:-.5px}
+h2{font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 12px}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:62ch;color:var(--soft)}
+section{padding:72px 0}
+.hero{padding:34px 0 30px;background:radial-gradient(80% 70% at 70% 40%,#24262C 0,var(--bg) 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.hero p.lead{font-size:19px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:15px;padding:0;margin:0;list-style:none}
+.facts li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:2px}
+.shot{border-radius:24px;overflow:hidden;background:#e9eaec;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.shot img{display:block;width:100%;height:auto}
+.note{font-size:13px;color:var(--dim);margin-top:8px}
+.card{background:var(--glaze);border-radius:22px;padding:22px;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(146,151,161,.9)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:26px}
+.feats .card p{font-size:15px;margin:0}
+.feats svg{width:34px;height:34px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 18px;margin-top:20px}
+.phones figure{flex:0 0 auto;width:min(270px,72vw);margin:0;scroll-snap-align:start}
+.phones img{width:100%;height:auto;border-radius:30px;display:block;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.phones figcaption{color:var(--dim);font-size:14px;margin-top:10px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0}.gal figcaption{color:var(--dim);font-size:14px;margin-top:8px}
+.gal .shot{border-radius:18px}
+.opts{display:grid;gap:18px;align-content:start}
+.d3{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px;margin-top:24px;align-items:start}
+@media(max-width:900px){.d3{grid-template-columns:1fr}}
+.stage{position:relative;height:min(78vh,720px);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f4f4f6,#c9cad1);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+#c3{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.load3{position:absolute;inset:0;display:grid;place-items:center;color:#2a2c33;font-weight:500;pointer-events:none}
+.views{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+.views button{min-height:40px;padding:0 14px;border-radius:99px;border:0;background:rgba(17,18,22,.86);color:#F5F5F7;font:500 14px Roboto,system-ui,sans-serif;cursor:pointer}
+.views button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--teal)}
+.optrow h3{font-size:16px;color:var(--soft);font-weight:500;margin-bottom:10px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 8px;border-radius:99px;border:0;background:#1a1c21;color:var(--ink);font:15px Roboto,system-ui,sans-serif;cursor:pointer}
+.sw button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--teal)}
+.sw i{width:28px;height:28px;border-radius:50%;flex:none}
+.sw i.stripe{border-radius:8px;width:44px}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:24px}
+@media(max-width:760px){.price{grid-template-columns:1fr}}
+.big{font-size:56px;font-weight:900;line-height:1;margin:6px 0 4px;color:var(--ink)}
+.list{list-style:none;padding:0;margin:14px 0 0}
+.list li{padding:9px 0;border-top:1px solid rgba(255,255,255,.08);color:var(--soft);font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.list li b{color:var(--ink);font-weight:500;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:24px;counter-reset:s}
+.steps .card{padding:18px}
+.steps .card:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#111216;color:var(--teal);font-weight:900;margin-bottom:10px;box-shadow:inset 0 0 0 2px var(--teal)}
+.steps p{font-size:15px;margin:0}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-size:14px;color:var(--dim)}
+label.full,form .full{grid-column:1/-1}
+input,select,textarea{font:16px Roboto,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:0;background:#15171b;color:var(--ink);min-height:46px;box-shadow:inset 0 1px 0 rgba(146,151,161,.35)}
+textarea{min-height:110px;resize:vertical}
+#sent{display:none;color:var(--teal);font-weight:500}
+details{border-top:1px solid rgba(255,255,255,.08);padding:14px 0}
+summary{cursor:pointer;font-weight:500;font-size:17px;min-height:30px}
+details p{margin:10px 0 0;font-size:15px}
+footer{padding:36px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid rgba(255,255,255,.06)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer img{height:28px}
+.hr{height:1px;background:linear-gradient(90deg,transparent,rgba(196,198,204,.35),transparent);margin:0}
+</style></head><body>
+<div class="preview"><b style="color:var(--teal)">Pre-orders open.</b> Reserve a January build for free. <a href="#order">Reserve yours</a></div>
+<header><div class="wrap">
+ <a href="#top" aria-label="GameTrek home"><img src="img/logo.svg" alt="GameTrek"></a>
+ <nav><a class="opt" href="#features">Features</a><a class="opt" href="#design">Design yours</a><a class="opt" href="#price">Price</a><a href="#order">Order</a></nav>
+ <a class="btn main" href="#order" style="min-height:40px;padding:0 16px;font-size:15px">Reserve yours</a>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+ <div>
+  <p class="tag">Built to order in South Florida</p>
+  <h1>A full-size arcade cabinet, made for your room.</h1>
+  <p class="lead">Two players, a screen that turns for upright games, a marquee that comes alive, and a phone app that runs it all. Delivered and set up at your door.</p>
+  <div class="ctas"><a class="btn main" href="#order">Reserve yours, free</a><a class="btn ghost" href="#design">Design yours in 3D</a></div>
+  <ul class="facts"><li>From $1,899</li><li>Free to reserve</li><li>Ready in 3–4 weeks</li><li>1-year warranty</li></ul>
+ </div>
+ <div><div class="shot"><img src="img/hero.jpg" alt="GameTrek cabinet in black with fire-coloured side stripes and yellow edging" width="1400" height="763"></div>
+ <p class="note">Render of the Fire stripes build.</p></div>
+</div></section>
+<div class="hr"></div>
+
+<section id="features"><div class="wrap">
+ <p class="tag">What makes it different</p>
+ <h2>More than a box of buttons.</h2>
+ <p>Most home cabinets play games and nothing else. GameTrek is built around a small computer that does a lot more, and you control all of it from your phone.</p>
+ <div class="feats">
+  <div class="card"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="10" rx="1.5"/><path d="M20 9a8 8 0 0 1-3 9"/><path d="M20 14v4h-4"/></svg><h3>Screen that turns</h3><p>The screen rotates on its own between wide and tall, so upright games like shooters fill the whole screen.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="8" rx="1.5"/><path d="M6 11h2M11 11h2M16 11h2"/></svg><h3>Live marquee</h3><p>A real screen in the top sign. It shows the game being played and the top scores, not a printed poster.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>Phone app</h3><p>Scan a code on the screen. Pick a game, change settings, join Wi-Fi and see what's played most. Nothing to install.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><h3>House records</h3><p>High scores, a game of the day and play stats for everyone in the house.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><h3>Music from your phone</h3><p>Play your own music through the cabinet's speakers over Bluetooth.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><h3>Play-time limits</h3><p>An optional daily limit with a PIN, set from your phone.</p></div>
+ </div>
+</div></section>
+
+<section style="background:var(--bg2)"><div class="wrap split">
+ <div>
+  <p class="tag">The phone app</p>
+  <h2>Run it from the couch.</h2>
+  <p>Every GameTrek has its own private page you open by scanning a code on the screen. It works even before the cabinet is on your Wi-Fi.</p>
+ </div>
+ <div class="phones">
+  <figure><img src="img/ph_settings.jpg" alt="Phone app settings screen with switches" width="460" height="998" loading="lazy"><figcaption>Settings apply right away</figcaption></figure>
+  <figure><img src="img/ph_wifi.jpg" alt="Phone app Wi-Fi screen listing networks" width="460" height="998" loading="lazy"><figcaption>Join Wi-Fi from your phone</figcaption></figure>
+  <figure><img src="img/ph_music.jpg" alt="Phone app Bluetooth music screen" width="609" height="691" loading="lazy"><figcaption>Bluetooth music</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="look"><div class="wrap">
+ <p class="tag">Every angle</p>
+ <h2>Built like the ones you remember.</h2>
+ <p>Full-size upright, about 6 ft tall. Black satin finish, T-molding edges, real arcade joysticks and buttons for two players.</p>
+ <div class="gal">
+  <figure><div class="shot"><img src="img/fr.jpg" alt="Cabinet from the front right" loading="lazy"></div><figcaption>Front right</figcaption></figure>
+  <figure><div class="shot"><img src="img/side.jpg" alt="Cabinet left side with stripes" loading="lazy"></div><figcaption>Side</figcaption></figure>
+  <figure><div class="shot"><img src="img/cp.jpg" alt="Two-player control panel close-up" loading="lazy"></div><figcaption>Control panel</figcaption></figure>
+  <figure><div class="shot"><img src="img/back.jpg" alt="Cabinet from the back left" loading="lazy"></div><figcaption>Back</figcaption></figure>
+ </div>
+ <p class="note">Renders of the planned build.</p>
+</div></section>
+
+<section id="design" style="background:var(--bg2)"><div class="wrap">
+ <p class="tag">Design yours</p>
+ <h2>Pick your colours. See it in 3D.</h2>
+ <p>Choose the side stripes, the edge colour and each player's buttons. Drag to spin the cabinet. Your picks go into your reservation.</p>
+ <div class="d3">
+  <div class="stage" id="stage"><canvas id="c3" aria-label="3D GameTrek cabinet you can spin"></canvas>
+   <div id="load3" class="load3">Loading the 3D cabinet…</div>
+   <div class="views"><button type="button" data-v="L">Left</button><button type="button" data-v="F">Front</button><button type="button" data-v="R">Right</button><button type="button" id="rot3" aria-pressed="false">Turn the screen</button></div>
+  </div>
+  <div class="opts">
+   <div class="optrow"><h3>Side stripes</h3><div class="sw" id="sw-stripes"></div></div>
+   <div class="optrow"><h3>Edge (T-molding)</h3><div class="sw" id="sw-edge"></div></div>
+   <div class="optrow"><h3>Player 1 and player 2 buttons</h3><div class="sw" id="sw-btn"></div></div>
+   <p class="note" id="picked"></p>
+   <a class="btn main" href="#order">Reserve this design</a>
+  </div>
+ </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+ <p class="tag">Price</p>
+ <h2>Simple pricing.</h2>
+ <div class="price">
+  <div class="card">
+   <h3>GameTrek</h3>
+   <div class="big">$1,899</div>
+   <p style="margin:0">Plus sales tax.</p>
+   <ul class="list">
+    <li>Full-size two-player cabinet<b>Included</b></li>
+    <li>Rotating screen and live marquee<b>Included</b></li>
+    <li>Phone app, records, Bluetooth music<b>Included</b></li>
+    <li>Your stripe set and colours<b>+$150</b></li>
+    <li>Delivery and set-up in South Florida<b>+$150</b></li>
+    <li>Further out, up to about 250 miles<b>Quoted</b></li>
+    <li>Warranty, parts and labour<b>1 year</b></li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>How paying works</h3>
+   <ul class="list">
+    <li>Reserve your spot<b>Free</b></li>
+    <li>Deposit when your build starts<b>$200</b></li>
+    <li>Rest when it's delivered<b>Balance</b></li>
+    <li>Ways to pay<b>Zelle, PayPal, card</b></li>
+    <li>Ready<b>3–4 weeks</b></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section style="background:var(--bg2)"><div class="wrap">
+ <p class="tag">How ordering works</p>
+ <h2>From request to game night.</h2>
+ <div class="steps">
+  <div class="card"><h3>Reserve</h3><p>Send the form with your colours and city. It's free.</p></div>
+  <div class="card"><h3>Talk</h3><p>We confirm your build, price and delivery date.</p></div>
+  <div class="card"><h3>Deposit</h3><p>$200 starts your build.</p></div>
+  <div class="card"><h3>Build</h3><p>Built and tested in 3–4 weeks.</p></div>
+  <div class="card"><h3>Deliver</h3><p>We bring it, set it up and show you around. Pay the rest.</p></div>
+ </div>
+</div></section>
+
+<section id="order"><div class="wrap split" style="align-items:start">
+ <div>
+  <p class="tag">Pre-order</p>
+  <h2>Reserve your GameTrek.</h2>
+  <p>Reserving is free and holds your place in line. We'll reply within a day to confirm your colours and delivery date. You pay a $200 deposit only when your build starts.</p>
+  <div style="margin-top:26px">
+   <details><summary>Where do you deliver?</summary><p>Broward, Palm Beach and Miami-Dade for $150. Further out, up to about 250 miles, we'll quote delivery.</p></details>
+   <details><summary>Can I change my mind?</summary><p>Yes. A reservation is free and you can cancel any time before your build starts.</p></details>
+   <details><summary>What if something breaks?</summary><p>Parts and labour are covered for a year. Most fixes are a quick visit or a part swap.</p></details>
+   <details><summary>Does it need Wi-Fi?</summary><p>No. The phone app works without Wi-Fi. Wi-Fi is only needed for updates.</p></details>
+  </div>
+ </div>
+ <form id="req" class="card" novalidate>
+  <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+  <label>Phone or email<input id="f-contact" name="contact" autocomplete="email" required></label>
+  <label>City<input id="f-city" name="city" autocomplete="address-level2"></label>
+  <label>When do you want it?<select id="f-when" name="when"><option>As soon as possible</option><option>Within 2 months</option><option>For a birthday or holiday</option><option>Just looking</option></select></label>
+  <label class="full">Where did you hear about us?<select id="f-heard" name="heard"><option>Instagram</option><option>Facebook</option><option>YouTube</option><option>TikTok</option><option>Marketplace or OfferUp</option><option>Nextdoor</option><option>A friend</option><option>Other</option></select></label>
+  <label class="full">Your colours<input id="f-colours" name="colours" readonly></label>
+  <label class="full">Anything else<textarea id="f-msg" name="message"></textarea></label>
+  <div class="full"><button class="btn main" type="submit" id="send">Reserve, free</button> <span id="sent" role="status"></span></div>
+ </form>
+</div></section>
+
+<footer><div class="wrap">
+ <img src="img/logo.svg" alt="GameTrek">
+ <span>Arcade cabinets built to order in South Florida</span>
+ <a href="mailto:cddesignss1@gmail.com">cddesignss1@gmail.com</a>
+ <a href="https://www.instagram.com/gametrekarcade/" rel="noopener">Instagram @gametrekarcade</a>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const stripes=[['Fire + White',['#7d0f14','#c8181f','#ff7800','#ffbe00','#ffffff']],['Fire',['#7d0f14','#c8181f','#f04614','#ff7800','#ffbe00']],['Steel',['#0f235f','#1950c8','#6eaae6','#aaafb6','#f0f0f0']],['Toxic',['#ffdc00','#8cc828','#28a546','#147d37','#0a4b28']],['70s',['#ffd700','#ffa500','#f06e00','#a06432','#5f371e']],['Rally',['#ffa500','#ffcd00','#6eaae6','#1950c8','#0f235f']],['None',['#222','#222']]];
+const edges=[['Yellow','#FFD400'],['Red','#D0181F'],['Blue','#1450C8'],['Black','#111'],['White','#eee'],['Chrome','#c9ccd1'],['Orange','#F57C1F'],['Green','#00A651'],['Purple','#6A1B9A']];
+const btns=[['White + red','#f2f2f2','#d32f2f'],['Red + blue','#d32f2f','#1565c0'],['Yellow + red','#ffd400','#d32f2f'],['Black + white','#1b1b1b','#f2f2f2'],['Blue + green','#1565c0','#2e7d32']];
+const pick={s:0,e:0,b:0};
+const g=c=>`linear-gradient(180deg,${c.map((x,i)=>`${x} ${i/c.length*100}% ${(i+1)/c.length*100}%`).join(',')})`;
+function draw(){
+ $('sw-stripes').innerHTML=stripes.map(([n,c],i)=>`<button type="button" data-k="s" data-i="${i}" aria-pressed="${pick.s==i}"><i class="stripe" style="background:${g(c)}"></i>${n}</button>`).join('');
+ $('sw-edge').innerHTML=edges.map(([n,c],i)=>`<button type="button" data-k="e" data-i="${i}" aria-pressed="${pick.e==i}"><i style="background:${c}"></i>${n}</button>`).join('');
+ $('sw-btn').innerHTML=btns.map(([n,a,b],i)=>`<button type="button" data-k="b" data-i="${i}" aria-pressed="${pick.b==i}"><i style="background:linear-gradient(90deg,${a} 50%,${b} 50%)"></i>${n}</button>`).join('');
+ const t=`${stripes[pick.s][0]} stripes, ${edges[pick.e][0].toLowerCase()} edges, ${btns[pick.b][0].toLowerCase()} buttons`;
+ $('picked').textContent='Your picks: '+t;$('f-colours').value=t;
+ window.gtPick={s:pick.s,e:edges[pick.e],p1:btns[pick.b][1],p2:btns[pick.b][2]};dispatchEvent(new Event('gt-pick'));
+}
+document.querySelector('#design').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;pick[b.dataset.k]=+b.dataset.i;draw()});
+draw();
+$('req').addEventListener('submit',async e=>{e.preventDefault();
+ if(!$('f-name').value.trim()||!$('f-contact').value.trim()){($('f-name').value.trim()?$('f-contact'):$('f-name')).focus();return}
+ const f=new FormData(e.target);f.append('_subject','GameTrek reservation: '+$('f-name').value.trim());f.append('_template','table');f.append('_captcha','false');
+ const say=t=>{$('sent').textContent=t;$('sent').style.display='inline'};
+ $('send').disabled=true;say('Sending…');
+ try{const r=await fetch('https://formsubmit.co/ajax/cddesignss1@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:f});const j=await r.json();
+  if(!r.ok||String(j.success)!=='true')throw 0;say('Reserved. We\'ll reply within a day.');e.target.reset();draw()}
+ catch(x){const body=[...f].filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+v).join('\n');
+  say('That didn\'t send. Opening your email instead.');location.href='mailto:cddesignss1@gmail.com?subject='+encodeURIComponent('GameTrek reservation')+'&body='+encodeURIComponent(body)}
+ $('send').disabled=false});
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+// 3D designer: loads only when the Design section comes near the screen
+const KEYS=['d_stripes_firewhite','d_stripes_fire','d_stripes_steel','d_stripes_toxic','d_stripes_70s','d_stripes_rally','none'];
+const st=document.getElementById('stage'),cv=document.getElementById('c3'),ld=document.getElementById('load3');
+let started=false;
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)&&!started){started=true;o.disconnect();start().catch(e=>{console.error(e);ld.textContent='The 3D view did not load. Reload the page to try again.'})}},{rootMargin:'600px'}).observe(st);
+async function start(){
+ const THREE=await import('three');const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+ const S=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);
+ {const env=new THREE.Scene();env.add(new THREE.Mesh(new THREE.BoxGeometry(10,6,10),new THREE.MeshBasicMaterial({color:0x5a5a5e,side:THREE.BackSide})));
+  const pan=(w,h,p,r,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(...p);m.rotation.set(...r);env.add(m)};
+  pan(4,3,[0,2.9,0],[Math.PI/2,0,0],0xffffff);pan(3,2.5,[1.5,1,4.9],[0,0,0],0xd8d8d8);pan(3,2.5,[1.5,1,-4.9],[0,0,0],0xd8d8d8);pan(3,2.5,[4.9,1,0],[0,Math.PI/2,0],0xc8c8c8);
+  S.environment=pm.fromScene(env,0.04).texture}
+ S.add(new THREE.HemisphereLight(0xffffff,0x888888,0.6));
+ for(const z of [0.362+2.4,0.362-2.4]){const k=new THREE.DirectionalLight(0xffffff,0.8);k.position.set(2.2,3,z);k.target.position.set(0.05,-0.1,0.362);S.add(k,k.target)}
+ const cam=new THREE.PerspectiveCamera(30,1,0.05,50);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.minDistance=1.2;ctl.maxDistance=8;ctl.maxPolarAngle=Math.PI*0.52;ctl.enablePan=false;
+ const C=new THREE.Vector3(0.052,-0.084,0.362);ctl.target.copy(C);
+ const V={L:[2.85,0.5,3.82],F:[3.9,0.25,0.362],R:[2.85,0.5,-3.1]};const view=v=>{cam.position.set(...V[v]);ctl.update()};view('L');
+ st.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+ const sc=document.createElement('canvas');sc.width=sc.height=128;const g=sc.getContext('2d');const gr=g.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(0.05,-0.986,0.362);S.add(sh);
+ const size=()=>{const r=cv.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(cv);size();
+ R.setAnimationLoop(()=>{ctl.update();R.render(S,cam)});
+ const TL=new THREE.TextureLoader(),cache={};const tex=(u,flip=false)=>cache[u]||(cache[u]=new Promise((ok,no)=>TL.load(u,t=>{t.colorSpace=THREE.SRGBColorSpace;t.flipY=flip;t.anisotropy=8;ok(t)},undefined,no)));
+ const M={};
+ const apply=async()=>{const p=window.gtPick;if(!p||!M.sideL)return;
+  const k=KEYS[p.s]||'none';const [a,b]=await Promise.all([tex(`design/tex/${k}_L.jpg`),tex(`design/tex/${k}_R.jpg`)]);
+  if(KEYS[window.gtPick.s]!==k)return;M.sideL.material.map=a;M.sideR.material.map=b;M.sideL.material.needsUpdate=M.sideR.material.needsUpdate=true;
+  const chrome=p.e[0]==='Chrome';M.tmold.material.color.set(p.e[1]);M.tmold.material.metalness=chrome?1:0;M.tmold.material.roughness=chrome?0.22:0.45;
+  M.p1&&M.p1.material.color.set(p.p1);M.p2&&M.p2.material.color.set(p.p2)};
+ addEventListener('gt-pick',apply);
+ // the model ships in two halves (upload size limit); read both, then join them
+ const total=12282608,parts=[];let got=0;
+ for(const u of ['design/cab_part1.bin','design/cab_part2.bin']){const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const rd=r.body.getReader();
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;ld.textContent=`Loading the 3D cabinet… ${Math.min(99,Math.round(got/total*100))}%`}}
+ const buf=await new Blob(parts).arrayBuffer();
+ const gl=await new Promise((ok,no)=>new GLTFLoader().parse(buf,'',ok,no));
+ const root=gl.scene;root.scale.setScalar(0.001);
+ const scr=await tex('design/screen_land.jpg');const port=await tex('design/screen_port.jpg');
+ root.traverse(m=>{if(!m.isMesh)return;const n=m.name||'',mat=m.material;
+  if(n.startsWith('tex_cpo')){m.material=new THREE.MeshStandardMaterial({color:0x141416,roughness:0.35,metalness:0});return}
+  if(n.startsWith('unlit')){m.material=new THREE.MeshBasicMaterial({map:mat.map,toneMapped:false})}else{mat.flatShading=true;if(mat.transparent)mat.depthWrite=false;mat.needsUpdate=true}
+  if(n==='p1'||n==='p2'){M[n]=m;m.material=m.material.clone()}
+  if(n==='tmold'){M.tmold=m;m.material.flatShading=false;m.geometry.computeVertexNormals()}
+  if(n==='sideL'||n==='sideR'||n==='front'){M[n]=m;m.material.flatShading=false;m.geometry.computeVertexNormals();
+   if(n!=='front'){const N=m.geometry.attributes.normal;let z=0;for(let i=0;i<N.count;i++)z+=N.getZ(i);if((n==='sideL')!==(z>0)){for(let i=0;i<N.array.length;i++)N.array[i]*=-1;N.needsUpdate=true;m.material.side=THREE.DoubleSide}}}});
+ if(M.front)M.front.visible=false;
+ S.add(root);ld.remove();apply();
+ const vid=src=>{const v=document.createElement('video');v.src=src;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.play().catch(()=>addEventListener('pointerdown',()=>v.play().catch(()=>{}),{once:true}));const t=new THREE.VideoTexture(v);t.colorSpace=THREE.SRGBColorSpace;t.flipY=false;return t};
+ let game=null;root.traverse(m=>{if(!m.isMesh||!m.name.startsWith('unlit'))return;const im=m.material.map&&m.material.map.image;
+  if(m.name==='unlit_game'){game=m;m.material.map=scr;m.material.needsUpdate=true}else if(im&&im.width/im.height>2.5){m.material.map=vid('design/marquee.mp4');m.material.needsUpdate=true}});
+ const mj={"centre":[0.7331888263378232, 266.65085071859414, 361.95000000000005],"normal":[0.8191518429421145, 0.5735767239040801, 0.0]};
+ root.updateMatrixWorld(true);const piv=new THREE.Object3D();piv.position.set(...mj.centre);root.add(piv);root.updateMatrixWorld(true);
+ const parts2=[];root.traverse(m=>{if(m.isMesh&&/^(mon_|unlit_game)/.test(m.name))parts2.push(m)});parts2.forEach(m=>{piv.attach(m);if(m.name.startsWith('mon_')){m.material.color.set(0x0b0b0c);m.material.roughness=0.85}});
+ // portrait picture: draw the tall logo screen turned a quarter, as the landscape panel shows it once rotated
+ const img=port.image,c=document.createElement('canvas');c.width=960;c.height=540;const x=c.getContext('2d');x.translate(480,270);x.rotate(Math.PI/2);x.drawImage(img,-270,-480,540,960);
+ const portT=new THREE.CanvasTexture(c);portT.colorSpace=THREE.SRGBColorSpace;portT.flipY=false;
+ const axis=new THREE.Vector3(...mj.normal).normalize(),q=new THREE.Quaternion();let tgt=0,ang=0,pt=false;const rb=document.getElementById('rot3');
+ rb.onclick=()=>{pt=!pt;tgt=pt?Math.PI/2:0;rb.setAttribute('aria-pressed',pt)};
+ (function step(){const d=tgt-ang;if(Math.abs(d)>1e-4){ang+=Math.sign(d)*Math.min(Math.abs(d),0.06);piv.quaternion.copy(q.setFromAxisAngle(axis,ang));
+  if(game){const t=Math.abs(ang)>Math.PI/4?portT:scr;if(game.material.map!==t){game.material.map=t;game.material.needsUpdate=true}}}requestAnimationFrame(step)})();
+}
+</script>
+</body></html>
