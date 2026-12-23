@@ -339,7 +339,7 @@ let started=false;
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)&&!started){started=true;o.disconnect();start().catch(e=>{console.error(e);ld.textContent='The 3D view did not load. Reload the page to try again.'})}},{rootMargin:'600px'}).observe(st);
 async function start(){
  const THREE=await import('three');const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
- const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,precision:'highp',powerPreference:'high-performance'});R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
  const S=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);
  {const env=new THREE.Scene();env.add(new THREE.Mesh(new THREE.BoxGeometry(10,6,10),new THREE.MeshBasicMaterial({color:0x5a5a5e,side:THREE.BackSide})));
   const pan=(w,h,p,r,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(...p);m.rotation.set(...r);env.add(m)};
@@ -347,7 +347,7 @@ async function start(){
   S.environment=pm.fromScene(env,0.04).texture}
  S.add(new THREE.HemisphereLight(0xffffff,0x888888,0.6));
  for(const z of [0.362+2.4,0.362-2.4]){const k=new THREE.DirectionalLight(0xffffff,0.8);k.position.set(2.2,3,z);k.target.position.set(0.05,-0.1,0.362);S.add(k,k.target)}
- const cam=new THREE.PerspectiveCamera(30,1,0.05,50);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.minDistance=1.2;ctl.maxDistance=8;ctl.maxPolarAngle=Math.PI*0.52;ctl.enablePan=false;
+ const cam=new THREE.PerspectiveCamera(30,1,0.35,14);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.minDistance=1.2;ctl.maxDistance=8;ctl.maxPolarAngle=Math.PI*0.52;ctl.enablePan=false;
  const C=new THREE.Vector3(0.052,-0.084,0.362);ctl.target.copy(C);
  const V={L:[2.85,0.5,3.82],F:[3.9,0.25,0.362],R:[2.85,0.5,-3.1]};const view=v=>{cam.position.set(...V[v]);ctl.update()};view('L');
  st.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
