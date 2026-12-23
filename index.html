@@ -93,11 +93,24 @@ footer{padding:36px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid 
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
 footer img{height:28px}
 .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(196,198,204,.35),transparent);margin:0}
+.vid{display:block;width:100%;height:auto;border-radius:24px;background:#e9eaec;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.mqframe{background:var(--glaze);border-radius:26px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(146,151,161,.9)}
+.mqframe video{display:block;width:100%;height:auto;border-radius:14px;background:#000}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}.ticks li{padding-left:28px;position:relative;color:var(--sub,#C4C6CC)}
+.ticks li:before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:#1FE0C4}
+.stack{display:grid;gap:18px}.stack figcaption{color:var(--dim);font-size:14px;margin-top:8px}.stack figure{margin:0}
+@media(max-width:860px){.split.rev>div:first-child{order:2}}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:860px){.specs{grid-template-columns:1fr}}
+.specs .card h3{margin:0 0 12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#1FE0C4}
+.specs dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0}
+.specs dt{color:#A4A7AF;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.specs dd{margin:0;color:#F5F5F7}
 </style></head><body>
 <div class="preview"><b style="color:var(--teal)">Pre-orders open.</b> Reserve a January build for free. <a href="#order">Reserve yours</a></div>
 <header><div class="wrap">
  <a href="#top" aria-label="GameTrek home"><img src="img/logo.svg" alt="GameTrek"></a>
- <nav><a class="opt" href="#features">Features</a><a class="opt" href="#design">Design yours</a><a class="opt" href="#price">Price</a><a href="#order">Order</a></nav>
+ <nav><a class="opt" href="#features">Features</a><a class="opt" href="#design">Design yours</a><a class="opt" href="#specs">Specs</a><a class="opt" href="#price">Price</a><a href="#order">Order</a></nav>
  <a class="btn main" href="#order" style="min-height:40px;padding:0 16px;font-size:15px">Reserve yours</a>
 </div></header>
 
@@ -105,9 +118,9 @@ footer img{height:28px}
  <div>
   <p class="tag">Built to order in South Florida</p>
   <h1>A full-size arcade cabinet, made for your room.</h1>
-  <p class="lead">Two players, a screen that turns for upright games, a marquee that comes alive, and a phone app that runs it all. Delivered and set up at your door.</p>
+  <p class="lead">Comes loaded with 14,000+ games. Two players, a screen that turns for upright games, a marquee that comes alive, and a phone app that runs it all. Delivered and set up at your door.</p>
   <div class="ctas"><a class="btn main" href="#order">Reserve yours, free</a><a class="btn ghost" href="#design">Design yours in 3D</a></div>
-  <ul class="facts"><li>From $2,699</li><li>Free to reserve</li><li>Ready in 3–4 weeks</li><li>1-year warranty</li></ul>
+  <ul class="facts"><li>From $2,699</li><li>14,000+ games</li><li>Free to reserve</li><li>Ready in 3–4 weeks</li><li>1-year warranty</li></ul>
  </div>
  <div><div class="shot"><img src="img/hero.jpg" alt="GameTrek cabinet in black with fire-coloured side stripes and yellow edging" width="1400" height="763"></div>
  <p class="note">Render of the Fire stripes build.</p></div>
@@ -131,7 +144,44 @@ footer img{height:28px}
  </div>
 </div></section>
 
-<section style="background:var(--bg2)"><div class="wrap split">
+<section id="turn" style="background:var(--bg2)"><div class="wrap split">
+ <div>
+  <p class="tag">Rotating screen</p>
+  <h2>One screen, both ways.</h2>
+  <p>Arcade games were made in two shapes: wide, and tall like the classic space shooters. Most home cabinets pick one shape and leave black bars on the other. GameTrek turns its screen on its own, so every game fills the screen the way it was made.</p>
+  <ul class="ticks"><li>Turns to tall when a tall game starts</li><li>Goes back to wide at the menus</li><li>Nothing to press: it happens by itself</li></ul>
+ </div>
+ <figure style="margin:0"><video class="vid" src="img/turn.mp4" poster="img/turn.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: the GameTrek screen turning from wide to tall and back"></video><figcaption style="color:var(--dim);font-size:14px;margin-top:8px">3D render of the real cabinet design.</figcaption></figure>
+</div></section>
+
+<section id="marquee"><div class="wrap split rev">
+ <div class="stack">
+  <div class="mqframe"><video src="img/marquee_live.mp4" poster="img/marquee_live.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: the live marquee playing its animated show"></video></div>
+  <figure><div class="shot"><img src="img/marquee_real.jpg" alt="The real marquee screen lit up on the build bench" width="1000" height="536" loading="lazy"></div><figcaption>The real marquee, lit up during the build.</figcaption></figure>
+ </div>
+ <div>
+  <p class="tag">Live marquee</p>
+  <h2>The top sign is a screen.</h2>
+  <p>Instead of a printed poster, the marquee is a wide screen of its own. At the menus it plays an animated show. When a game starts, it changes to match that game, and the top scores scroll along the bottom.</p>
+  <ul class="ticks"><li>Moving art, not a printed sign</li><li>Changes with every game you start</li><li>Top 3 scores for games that keep them</li></ul>
+ </div>
+</div></section>
+
+<section id="specs" style="background:var(--bg2)"><div class="wrap">
+ <p class="tag">Spec sheet</p>
+ <h2>What's inside.</h2>
+ <p>Every GameTrek is built with the same parts, tested before delivery.</p>
+ <div class="specs">
+  <div class="card"><h3>Games</h3><dl><dt>Library</dt><dd>14,000+ games, ready to play</dd><dt>Systems</dt><dd>Arcade and classic home consoles</dd><dt>Your own</dt><dd>Add more from a USB drive</dd></dl></div>
+  <div class="card"><h3>Screens</h3><dl><dt>Main</dt><dd>24 in IPS, 1080p, turns between wide and tall</dd><dt>Marquee</dt><dd>14.9 in wide LCD, animated, changes with each game</dd></dl></div>
+  <div class="card"><h3>Computer</h3><dl><dt>Board</dt><dd>Raspberry Pi 4, 4 GB</dd><dt>Software</dt><dd>GameTrek menus and phone app, updates included</dd><dt>Wireless</dt><dd>Wi-Fi and Bluetooth</dd></dl></div>
+  <div class="card"><h3>Sound</h3><dl><dt>Speakers</dt><dd>2 x Dayton Audio 4 in full-range, left and right, 40 W RMS each</dd><dt>Amplifier</dt><dd>2 x 50 W stereo</dd><dt>Volume</dt><dd>From the menus or your phone</dd><dt>Music</dt><dd>Bluetooth from your phone</dd></dl></div>
+  <div class="card"><h3>Controls</h3><dl><dt>Sticks</dt><dd>2 x Sanwa JLF arcade joysticks</dd><dt>Buttons</dt><dd>12 x Sanwa OBSF-30, 6 per player</dd><dt>Menu row</dt><dd>4 lit 28 mm buttons: 1P START, SELECT, ENTER, 2P START</dd><dt>Front port</dt><dd>USB 3.0, for files and console controllers</dd></dl></div>
+  <div class="card"><h3>Cabinet</h3><dl><dt>Size</dt><dd>About 6 ft tall, 28 in wide</dd><dt>Body</dt><dd>5/8 in panels, satin black, T-molding edges</dd><dt>Colours</dt><dd>Your choice of side stripes, edges and buttons</dd><dt>Power</dt><dd>One switch, standard wall plug, quiet fans</dd><dt>Warranty</dt><dd>1 year</dd></dl></div>
+ </div>
+</div></section>
+
+<section style="border-bottom:1px solid rgba(255,255,255,.07)"><div class="wrap split">
  <div>
   <p class="tag">The phone app</p>
   <h2>Run it from the couch.</h2>
