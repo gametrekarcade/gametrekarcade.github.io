@@ -386,7 +386,7 @@ async function start(){
   if(n.startsWith('tex_cpo')){m.material=new THREE.MeshStandardMaterial({color:0x141416,roughness:0.35,metalness:0});return}
   if(n.startsWith('unlit')){m.material=new THREE.MeshBasicMaterial({map:mat.map,toneMapped:false})}else{mat.flatShading=true;if(mat.transparent)mat.depthWrite=false;mat.needsUpdate=true}
   if(n==='p1'||n==='p2'){M[n]=m;m.material=m.material.clone()}
-  if(n==='tmold'){M.tmold=m;m.material.flatShading=false;m.material.polygonOffset=true;m.material.polygonOffsetFactor=-2;m.material.polygonOffsetUnits=-4;m.geometry.computeVertexNormals()}
+  if(n==='tmold'){M.tmold=m;m.material.flatShading=false;m.material.polygonOffset=true;m.material.polygonOffsetFactor=-2;m.material.polygonOffsetUnits=-4;{const P=m.geometry.attributes.position,nx=0.971118,ny=-0.238599;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i);if(x>470&&Math.abs(x*nx+y*ny-477.631)<0.05){P.setX(i,x+nx*1.6);P.setY(i,y+ny*1.6)}}P.needsUpdate=true;m.geometry.computeBoundingSphere()}m.geometry.computeVertexNormals()}
   if(n==='sideL'||n==='sideR'||n==='front'){M[n]=m;m.material.flatShading=false;m.geometry.computeVertexNormals();
    if(n!=='front'){const N=m.geometry.attributes.normal;let z=0;for(let i=0;i<N.count;i++)z+=N.getZ(i);if((n==='sideL')!==(z>0)){for(let i=0;i<N.array.length;i++)N.array[i]*=-1;N.needsUpdate=true;m.material.side=THREE.DoubleSide}}}});
  if(M.front)M.front.visible=false;
