@@ -332,7 +332,7 @@ draw();
 $('req').addEventListener('submit',async e=>{e.preventDefault();
  if(!$('f-name').value.trim()||!$('f-contact').value.trim()){($('f-name').value.trim()?$('f-contact'):$('f-name')).focus();return}
  const say=t=>{$('sent').textContent=t;$('sent').style.display='inline'};
- const done=()=>{say('Reserved. Check your email, and we\'ll reply within a day.');e.target.reset();draw()};
+ const done=()=>{say($('f-contact').value.includes('@')?'Reserved. Check your email, and we\'ll reply within a day.':'Reserved. We\'ll text you within a day.');e.target.reset();draw()};
  $('send').disabled=true;say('Sending…');
  const f=new FormData(e.target);
  try{const r=await fetch('https://script.google.com/macros/s/AKfycbw8pHXJ2MF-B7YXV78vSt4EFVq-8CYUdYnNXLMMzV8ujWvOG5ZpmySvE4npZCpughagbA/exec',{method:'POST',body:f,signal:AbortSignal.timeout(15000)});const j=await r.json();
