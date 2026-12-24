@@ -17,19 +17,22 @@
 :root{color-scheme:dark;--bg:#0b0c0f;--bg2:#111216;--ink:#F5F5F7;--soft:#C4C6CC;--dim:#A4A7AF;--edge:#9297A1;--teal:#1FE0C4;
 --glaze:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 50%),linear-gradient(180deg,#555962,#3D4048 18%,#24262C 60%,#111216)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
+html{scroll-padding-top:88px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--ink)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .preview{background:#1a1c21;color:var(--dim);font-size:13px;text-align:center;padding:7px 12px}
 header{position:sticky;top:0;z-index:5;background:rgba(11,12,15,.86);backdrop-filter:blur(10px)}
-header .wrap{display:flex;align-items:center;gap:18px;height:64px}
-header img{height:34px;width:auto}
+header .wrap{display:flex;align-items:center;gap:18px;height:76px}
+header img{height:48px;width:auto}
+@media(max-width:480px){header img{height:38px}}
+.hero .brand{display:block;width:472px;max-width:100%;height:auto;margin:0 0 26px}
 nav{display:flex;gap:18px;margin-left:auto;font-size:15px}
 nav a{text-decoration:none;color:var(--soft)}
 nav a:hover{color:var(--ink)}
-@media(max-width:760px){nav .opt{display:none}}
+@media(max-width:760px){nav{display:none}}
+header .btn{white-space:nowrap;margin-left:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
 .btn.main{background:linear-gradient(180deg,#F5F5F7,#C4C6CC);color:#16171b}
 .btn.ghost{background:var(--glaze);color:var(--ink);box-shadow:inset 0 1px 0 rgba(146,151,161,.9)}
@@ -100,7 +103,7 @@ summary{cursor:pointer;font-weight:500;font-size:17px;min-height:30px}
 details p{margin:10px 0 0;font-size:15px}
 footer{padding:36px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid rgba(255,255,255,.06)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-footer img{height:28px}
+footer img{height:44px}
 .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(196,198,204,.35),transparent);margin:0}
 .vid{display:block;width:100%;height:auto;border-radius:24px;background:#e9eaec;box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .mqframe{background:var(--glaze);border-radius:26px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(146,151,161,.9)}
@@ -117,7 +120,7 @@ footer img{height:28px}
 .specs dd{margin:0;color:#F5F5F7}
 .systems{margin-top:18px}.systems h3{margin:0 0 12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#1FE0C4}.systems p{max-width:none;margin:0 0 8px;color:#C4C6CC;line-height:1.55}.systems b{color:#F5F5F7;font-weight:600}.systems .fine{color:#A4A7AF;font-size:13px;margin-top:12px}
 .models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
-@media(max-width:760px){.models{grid-template-columns:1fr}}
+@media(max-width:760px){.models{grid-template-columns:1fr}.models .veil{aspect-ratio:21/9}}
 .models .card{padding:0;overflow:hidden}
 .models .veil{aspect-ratio:4/3;background:#0b0c0f url(img/hero.jpg) center/cover;filter:blur(16px) brightness(.22) saturate(.4);transform:scale(1.15)}
 .models .body{padding:18px 22px 22px}
@@ -134,6 +137,7 @@ footer img{height:28px}
 
 <section class="hero" id="top"><div class="wrap">
  <div>
+  <img class="brand" src="img/logo.svg" alt="GameTrek, classic arcade cabinets" width="472" height="96">
   <p class="tag">Introducing Summit</p>
   <h1>A full-size arcade cabinet, made for your room.</h1>
   <p class="lead">Summit is the first GameTrek cabinet, built to order in South Florida. It plays 14,000+ games from arcade and classic consoles. Two players, a screen that turns for upright games, a marquee that comes alive, and a phone app that runs it all. Delivered and set up at your door.</p>
@@ -265,7 +269,8 @@ footer img{height:28px}
     <li>Phone app, records, Bluetooth music<b>Included</b></li>
     <li>Your stripe set and colours<b>+$150</b></li>
     <li>Delivery and set-up in South Florida<b>+$150</b></li>
-    <li>Further out, up to about 250 miles<b>Quoted</b></li>
+    <li>Hand delivery and set-up, up to 250 miles<b>Quoted</b></li>
+    <li>More than 250 miles: freight shipping<b>Extra cost</b></li>
     <li>Warranty, parts and labour<b>1 year</b></li>
    </ul>
   </div>
@@ -297,13 +302,13 @@ footer img{height:28px}
 <section id="models"><div class="wrap">
  <p class="tag">More from GameTrek</p>
  <h2>Summit is the first of four.</h2>
- <p>Three more GameTrek models are in the works. Follow along on Instagram to see them first.</p>
+ <p>Three more GameTrek models are in the works. Follow us on Instagram or Facebook to see them first.</p>
  <div class="models">
   <div class="card"><div class="veil" role="img" aria-label="A covered cabinet, not yet shown"></div><div class="body"><p class="tag" style="margin:0 0 6px">Coming soon</p><h3>Model 02</h3><p>In the works.</p></div></div>
   <div class="card"><div class="veil" role="img" aria-label="A covered cabinet, not yet shown"></div><div class="body"><p class="tag" style="margin:0 0 6px">Coming soon</p><h3>Model 03</h3><p>In the works.</p></div></div>
   <div class="card"><div class="veil" role="img" aria-label="A covered cabinet, not yet shown"></div><div class="body"><p class="tag" style="margin:0 0 6px">Coming soon</p><h3>Model 04</h3><p>In the works.</p></div></div>
  </div>
- <div class="ctas" style="margin-top:22px"><a class="btn ghost" href="https://www.instagram.com/gametrekarcade/" rel="noopener">Follow @gametrekarcade</a></div>
+ <div class="ctas" style="margin-top:22px"><a class="btn ghost" href="https://www.instagram.com/gametrekarcade/" rel="noopener">Instagram @gametrekarcade</a><a class="btn ghost" href="https://www.facebook.com/profile.php?id=61597586987767" rel="noopener">Facebook GameTrek Arcade</a></div>
 </div></section>
 
 <section id="order"><div class="wrap split" style="align-items:start">
@@ -312,7 +317,7 @@ footer img{height:28px}
   <h2>Reserve your Summit.</h2>
   <p>Reserving is free and holds your place in line. We'll reply within 1 business day to confirm your colours and delivery date. You pay a $200 deposit only when your build starts.</p>
   <div style="margin-top:26px">
-   <details><summary>Where do you deliver?</summary><p>Broward, Palm Beach and Miami-Dade for $150. Further out, up to about 250 miles, we'll quote delivery.</p></details>
+   <details><summary>Where do you deliver?</summary><p>We hand-deliver and set up within 250 miles. Broward, Palm Beach and Miami-Dade are $150, and we quote the rest. More than 250 miles away, we can look into freight shipping for an extra cost.</p></details>
    <details><summary>Can I change my mind?</summary><p>Yes. A reservation is free and you can cancel any time before your build starts.</p></details>
    <details><summary>What if something breaks?</summary><p>Parts and labour are covered for a year. Most fixes are a quick visit or a part swap.</p></details>
    <details><summary>Does it need Wi-Fi?</summary><p>No. The phone app works without Wi-Fi. Wi-Fi is only needed for updates.</p></details>
@@ -337,6 +342,7 @@ footer img{height:28px}
  <span>Arcade cabinets built to order in South Florida</span>
  <a href="mailto:cddesignss1@gmail.com">cddesignss1@gmail.com</a>
  <a href="https://www.instagram.com/gametrekarcade/" rel="noopener">Instagram @gametrekarcade</a>
+ <a href="https://www.facebook.com/profile.php?id=61597586987767" rel="noopener">Facebook GameTrek Arcade</a>
  <p class="legal">GameTrek is an independent builder and is not affiliated with or endorsed by Nintendo, Sega, Sony, Atari, SNK or any game publisher. Console and game names are trademarks of their owners and are used only to describe compatibility.</p>
 </div></footer>
 
