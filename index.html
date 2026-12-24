@@ -330,12 +330,12 @@ document.querySelector('#design').addEventListener('click',e=>{const b=e.target.
 draw();
 $('req').addEventListener('submit',async e=>{e.preventDefault();
  if(!$('f-name').value.trim()||!$('f-contact').value.trim()){($('f-name').value.trim()?$('f-contact'):$('f-name')).focus();return}
- const f=new FormData(e.target);f.append('_subject','GameTrek reservation: '+$('f-name').value.trim());f.append('_template','table');f.append('_captcha','false');
+ const f=new FormData(e.target);f.append('access_key','ace134fd-4f37-471c-bf2d-c1662129ca86');f.append('subject','GameTrek reservation: '+$('f-name').value.trim());f.append('from_name','GameTrek website');
  const say=t=>{$('sent').textContent=t;$('sent').style.display='inline'};
  $('send').disabled=true;say('Sending…');
- try{const r=await fetch('https://formsubmit.co/ajax/cddesignss1@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:f,signal:AbortSignal.timeout(12000)});const j=await r.json();
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:f,signal:AbortSignal.timeout(15000)});const j=await r.json();
   if(!r.ok||String(j.success)!=='true')throw 0;say('Reserved. We\'ll reply within a day.');e.target.reset();draw()}
- catch(x){const body=[...f].filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+v).join('\n');
+ catch(x){const body=[...f].filter(([k])=>!['access_key','subject','from_name'].includes(k)).map(([k,v])=>k+': '+v).join('\n');
   say('That didn\'t send. Opening your email instead.');location.href='mailto:cddesignss1@gmail.com?subject='+encodeURIComponent('GameTrek reservation')+'&body='+encodeURIComponent(body)}
  $('send').disabled=false});
 }
