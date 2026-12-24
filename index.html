@@ -298,7 +298,7 @@ footer img{height:28px}
   <label class="full">Where did you hear about us?<select id="f-heard" name="heard"><option>Instagram</option><option>Facebook</option><option>YouTube</option><option>TikTok</option><option>Marketplace or OfferUp</option><option>Nextdoor</option><option>A friend</option><option>Other</option></select></label>
   <label class="full">Your colours<input id="f-colours" name="colours" readonly></label>
   <label class="full">Anything else<textarea id="f-msg" name="message"></textarea></label>
-  <div class="full"><button class="btn main" type="submit" id="send">Reserve, free</button> <span id="sent" role="status"></span></div>
+  <div class="full"><button class="btn main" type="submit" id="send">Reserve now</button> <span id="sent" role="status"></span></div>
  </form>
 </div></section>
 
@@ -333,7 +333,7 @@ $('req').addEventListener('submit',async e=>{e.preventDefault();
  const f=new FormData(e.target);f.append('_subject','GameTrek reservation: '+$('f-name').value.trim());f.append('_template','table');f.append('_captcha','false');
  const say=t=>{$('sent').textContent=t;$('sent').style.display='inline'};
  $('send').disabled=true;say('Sending…');
- try{const r=await fetch('https://formsubmit.co/ajax/cddesignss1@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:f});const j=await r.json();
+ try{const r=await fetch('https://formsubmit.co/ajax/cddesignss1@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:f,signal:AbortSignal.timeout(12000)});const j=await r.json();
   if(!r.ok||String(j.success)!=='true')throw 0;say('Reserved. We\'ll reply within a day.');e.target.reset();draw()}
  catch(x){const body=[...f].filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+v).join('\n');
   say('That didn\'t send. Opening your email instead.');location.href='mailto:cddesignss1@gmail.com?subject='+encodeURIComponent('GameTrek reservation')+'&body='+encodeURIComponent(body)}
