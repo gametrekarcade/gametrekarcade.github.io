@@ -282,7 +282,7 @@ footer img{height:28px}
  <div>
   <p class="tag">Pre-order</p>
   <h2>Reserve your GameTrek.</h2>
-  <p>Reserving is free and holds your place in line. We'll reply within a day to confirm your colours and delivery date. You pay a $200 deposit only when your build starts.</p>
+  <p>Reserving is free and holds your place in line. We'll reply within 1 business day to confirm your colours and delivery date. You pay a $200 deposit only when your build starts.</p>
   <div style="margin-top:26px">
    <details><summary>Where do you deliver?</summary><p>Broward, Palm Beach and Miami-Dade for $150. Further out, up to about 250 miles, we'll quote delivery.</p></details>
    <details><summary>Can I change my mind?</summary><p>Yes. A reservation is free and you can cancel any time before your build starts.</p></details>
@@ -292,7 +292,7 @@ footer img{height:28px}
  </div>
  <form id="req" class="card" novalidate>
   <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
-  <label>Phone or email<input id="f-contact" name="contact" autocomplete="email" required></label>
+  <label>Email<input id="f-contact" name="contact" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
   <label>City<input id="f-city" name="city" autocomplete="address-level2"></label>
   <label>When do you want it?<select id="f-when" name="when"><option>As soon as possible</option><option>Within 2 months</option><option>For a birthday or holiday</option><option>Just looking</option></select></label>
   <label class="full">Where did you hear about us?<select id="f-heard" name="heard"><option>Instagram</option><option>Facebook</option><option>YouTube</option><option>TikTok</option><option>Marketplace or OfferUp</option><option>Nextdoor</option><option>A friend</option><option>Other</option></select></label>
@@ -330,16 +330,17 @@ function draw(){
 document.querySelector('#design').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;pick[b.dataset.k]=+b.dataset.i;draw()});
 draw();
 $('req').addEventListener('submit',async e=>{e.preventDefault();
- if(!$('f-name').value.trim()||!$('f-contact').value.trim()){($('f-name').value.trim()?$('f-contact'):$('f-name')).focus();return}
  const say=t=>{$('sent').textContent=t;$('sent').style.display='inline'};
- const done=()=>{say($('f-contact').value.includes('@')?'Reserved. Check your email, and we\'ll reply within a day.':'Reserved. We\'ll text you within a day.');e.target.reset();draw()};
+ if(!$('f-name').value.trim()){$('f-name').focus();return}
+ if(!/^[^@\s<>"']+@[^@\s<>"']+\.[A-Za-z]{2,}$/.test($('f-contact').value.trim())){say('Please enter a valid email address.');$('f-contact').focus();return}
+ const done=()=>{say('Reserved. Check your email, and we\'ll reply within 1 business day.');e.target.reset();draw()};
  $('send').disabled=true;say('Sending…');
  const f=new FormData(e.target);
  try{const r=await fetch('https://script.google.com/macros/s/AKfycbw8pHXJ2MF-B7YXV78vSt4EFVq-8CYUdYnNXLMMzV8ujWvOG5ZpmySvE4npZCpughagbA/exec',{method:'POST',body:f,signal:AbortSignal.timeout(15000)});const j=await r.json();
   if(j.success!==true)throw 0;done();$('send').disabled=false;return}catch(x){}
  const g=new FormData(e.target);g.append('access_key','ace134fd-4f37-471c-bf2d-c1662129ca86');g.append('subject','GameTrek reservation: '+$('f-name').value.trim());g.append('from_name','GameTrek website');
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:g,signal:AbortSignal.timeout(15000)});const j=await r.json();
-  if(!r.ok||String(j.success)!=='true')throw 0;say('Reserved. We\'ll reply within a day.');e.target.reset();draw()}
+  if(!r.ok||String(j.success)!=='true')throw 0;say('Reserved. We\'ll reply within 1 business day.');e.target.reset();draw()}
  catch(x){const body=[...f].filter(([k])=>k!=='website').map(([k,v])=>k+': '+v).join('\n');
   say('That didn\'t send. Opening your email instead.');location.href='mailto:cddesignss1@gmail.com?subject='+encodeURIComponent('GameTrek reservation')+'&body='+encodeURIComponent(body)}
  $('send').disabled=false});
