@@ -111,7 +111,7 @@ footer img{height:44px}
 .ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}.ticks li{padding-left:28px;position:relative;color:var(--sub,#C4C6CC)}
 .ticks li:before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:#1FE0C4}
 .stack{display:grid;gap:18px}.stack figcaption{color:var(--dim);font-size:14px;margin-top:8px}.stack figure{margin:0}
-@media(max-width:860px){.split.rev>div:first-child{order:2}}
+@media(max-width:860px){#order .ordl{display:contents}#order .ordl>*{order:0}#order #req{order:1}#order .faq{order:2;margin-top:8px!important}.split.rev>div:first-child{order:2}}
 .specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
 @media(max-width:860px){.specs{grid-template-columns:1fr}}
 .specs .card h3{margin:0 0 12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#1FE0C4}
@@ -127,12 +127,15 @@ footer img{height:44px}
 .models h3{margin:0 0 4px}
 .models p{margin:0;font-size:15px;color:var(--dim)}
 .legal{max-width:none;flex-basis:100%;font-size:12px;color:#A4A7AF;margin-top:6px}
-</style></head><body>
-<div class="preview"><b style="color:var(--teal)">Pre-orders open.</b> Reserve a January Summit build for free. <a href="#order">Reserve yours</a></div>
+</style><!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1459722942540573');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1459722942540573&ev=PageView&noscript=1"></noscript>
+</head><body>
+<div class="preview"><b style="color:var(--teal)">Pre-orders open.</b> Reserve a January Summit build for free. <a href="#req">Reserve yours</a></div>
 <header><div class="wrap">
  <a href="#top" aria-label="GameTrek home"><img src="img/logo.svg" alt="GameTrek"></a>
- <nav><a class="opt" href="#features">Features</a><a class="opt" href="#design">Design yours</a><a class="opt" href="#specs">Specs</a><a class="opt" href="#price">Price</a><a href="#order">Order</a></nav>
- <a class="btn main" href="#order" style="min-height:40px;padding:0 16px;font-size:15px">Reserve yours</a>
+ <nav><a class="opt" href="#features">Features</a><a class="opt" href="#design">Design yours</a><a class="opt" href="#specs">Specs</a><a class="opt" href="#price">Price</a><a href="#req">Order</a></nav>
+ <a class="btn main" href="#req" style="min-height:40px;padding:0 16px;font-size:15px">Reserve yours</a>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
@@ -141,7 +144,7 @@ footer img{height:44px}
   <p class="tag">Introducing Summit</p>
   <h1>A full-size arcade cabinet, made for your room.</h1>
   <p class="lead">Summit is the first GameTrek cabinet, built to order in South Florida. It plays 14,000+ games from arcade and classic consoles. Two players, a screen that turns for upright games, a marquee that comes alive, and a phone app that runs it all. Delivered and set up at your door.</p>
-  <div class="ctas"><a class="btn main" href="#order">Reserve yours, free</a><a class="btn ghost" href="#design">Design yours in 3D</a></div>
+  <div class="ctas"><a class="btn main" href="#req">Reserve yours, free</a><a class="btn ghost" href="#design">Design yours in 3D</a></div>
   <ul class="facts"><li>From $2,699</li><li>Plays 14,000+ games</li><li>Free to reserve</li><li>Ready in 3–4 weeks</li><li>1-year warranty</li></ul>
  </div>
  <div><div class="shot"><img src="img/hero.jpg" alt="Summit cabinet in black with fire-coloured side stripes and yellow edging" width="1400" height="763"></div>
@@ -250,7 +253,7 @@ footer img{height:44px}
    <div class="optrow"><h3>Edge (T-molding)</h3><div class="sw" id="sw-edge"></div></div>
    <div class="optrow"><h3>Player 1 and player 2 buttons</h3><div class="sw" id="sw-btn"></div></div>
    <p class="note" id="picked"></p>
-   <a class="btn main" href="#order">Reserve this design</a>
+   <a class="btn main" href="#req">Reserve this design</a>
   </div>
  </div>
 </div></section>
@@ -312,11 +315,11 @@ footer img{height:44px}
 </div></section>
 
 <section id="order"><div class="wrap split" style="align-items:start">
- <div>
+ <div class="ordl">
   <p class="tag">Pre-order</p>
   <h2>Reserve your Summit.</h2>
   <p>Reserving is free and holds your place in line. We'll reply within 1 business day to confirm your colours and delivery date. You pay a $200 deposit only when your build starts.</p>
-  <div style="margin-top:26px">
+  <div class="faq" style="margin-top:26px">
    <details><summary>Where do you deliver?</summary><p>We hand-deliver and set up within 250 miles. Broward, Palm Beach and Miami-Dade are $150, and we quote the rest. More than 250 miles away, we can look into freight shipping for an extra cost.</p></details>
    <details><summary>Can I change my mind?</summary><p>Yes. A reservation is free and you can cancel any time before your build starts.</p></details>
    <details><summary>What if something breaks?</summary><p>Parts and labour are covered for a year. Most fixes are a quick visit or a part swap.</p></details>
@@ -365,18 +368,19 @@ function draw(){
 }
 document.querySelector('#design').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;pick[b.dataset.k]=+b.dataset.i;draw()});
 draw();
+document.querySelectorAll('a[href="#req"]').forEach(a=>a.addEventListener('click',()=>{if(matchMedia('(pointer:fine)').matches)setTimeout(()=>$('f-name').focus({preventScroll:true}),700)}));
 $('req').addEventListener('submit',async e=>{e.preventDefault();
  const say=t=>{$('sent').textContent=t;$('sent').style.display='inline'};
  if(!$('f-name').value.trim()){$('f-name').focus();return}
  if(!/^[^@\s<>"']+@[^@\s<>"']+\.[A-Za-z]{2,}$/.test($('f-contact').value.trim())){say('Please enter a valid email address.');$('f-contact').focus();return}
- const done=()=>{say('Reserved. Check your email, and we\'ll reply within 1 business day.');e.target.reset();draw()};
+ const done=()=>{window.fbq&&fbq('track','Lead',{content_name:'Summit reservation',value:0,currency:'USD'});say('Reserved. Check your email, and we\'ll reply within 1 business day.');e.target.reset();draw()};
  $('send').disabled=true;say('Sending…');
  const f=new FormData(e.target);
  try{const r=await fetch('https://script.google.com/macros/s/AKfycbw8pHXJ2MF-B7YXV78vSt4EFVq-8CYUdYnNXLMMzV8ujWvOG5ZpmySvE4npZCpughagbA/exec',{method:'POST',body:f,signal:AbortSignal.timeout(15000)});const j=await r.json();
   if(j.success!==true)throw 0;done();$('send').disabled=false;return}catch(x){}
  const g=new FormData(e.target);g.append('access_key','ace134fd-4f37-471c-bf2d-c1662129ca86');g.append('subject','Summit reservation: '+$('f-name').value.trim());g.append('from_name','GameTrek website');
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:g,signal:AbortSignal.timeout(15000)});const j=await r.json();
-  if(!r.ok||String(j.success)!=='true')throw 0;say('Reserved. We\'ll reply within 1 business day.');e.target.reset();draw()}
+  if(!r.ok||String(j.success)!=='true')throw 0;window.fbq&&fbq('track','Lead',{content_name:'Summit reservation',value:0,currency:'USD'});say('Reserved. We\'ll reply within 1 business day.');e.target.reset();draw()}
  catch(x){const body=[...f].filter(([k])=>k!=='website').map(([k,v])=>k+': '+v).join('\n');
   say('That didn\'t send. Opening your email instead.');location.href='mailto:cddesignss1@gmail.com?subject='+encodeURIComponent('Summit reservation')+'&body='+encodeURIComponent(body)}
  $('send').disabled=false});
