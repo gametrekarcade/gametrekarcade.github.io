@@ -298,6 +298,7 @@ footer img{height:28px}
   <label class="full">Where did you hear about us?<select id="f-heard" name="heard"><option>Instagram</option><option>Facebook</option><option>YouTube</option><option>TikTok</option><option>Marketplace or OfferUp</option><option>Nextdoor</option><option>A friend</option><option>Other</option></select></label>
   <label class="full">Your colours<input id="f-colours" name="colours" readonly></label>
   <label class="full">Anything else<textarea id="f-msg" name="message"></textarea></label>
+  <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <div class="full"><button class="btn main" type="submit" id="send">Reserve now</button> <span id="sent" role="status"></span></div>
  </form>
 </div></section>
@@ -330,12 +331,16 @@ document.querySelector('#design').addEventListener('click',e=>{const b=e.target.
 draw();
 $('req').addEventListener('submit',async e=>{e.preventDefault();
  if(!$('f-name').value.trim()||!$('f-contact').value.trim()){($('f-name').value.trim()?$('f-contact'):$('f-name')).focus();return}
- const f=new FormData(e.target);f.append('access_key','ace134fd-4f37-471c-bf2d-c1662129ca86');f.append('subject','GameTrek reservation: '+$('f-name').value.trim());f.append('from_name','GameTrek website');
  const say=t=>{$('sent').textContent=t;$('sent').style.display='inline'};
+ const done=()=>{say('Reserved. Check your email, and we\'ll reply within a day.');e.target.reset();draw()};
  $('send').disabled=true;say('Sending…');
- try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:f,signal:AbortSignal.timeout(15000)});const j=await r.json();
+ const f=new FormData(e.target);
+ try{const r=await fetch('https://script.google.com/macros/s/AKfycbw8pHXJ2MF-B7YXV78vSt4EFVq-8CYUdYnNXLMMzV8ujWvOG5ZpmySvE4npZCpughagbA/exec',{method:'POST',body:f,signal:AbortSignal.timeout(15000)});const j=await r.json();
+  if(j.success!==true)throw 0;done();$('send').disabled=false;return}catch(x){}
+ const g=new FormData(e.target);g.append('access_key','ace134fd-4f37-471c-bf2d-c1662129ca86');g.append('subject','GameTrek reservation: '+$('f-name').value.trim());g.append('from_name','GameTrek website');
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:g,signal:AbortSignal.timeout(15000)});const j=await r.json();
   if(!r.ok||String(j.success)!=='true')throw 0;say('Reserved. We\'ll reply within a day.');e.target.reset();draw()}
- catch(x){const body=[...f].filter(([k])=>!['access_key','subject','from_name'].includes(k)).map(([k,v])=>k+': '+v).join('\n');
+ catch(x){const body=[...f].filter(([k])=>k!=='website').map(([k,v])=>k+': '+v).join('\n');
   say('That didn\'t send. Opening your email instead.');location.href='mailto:cddesignss1@gmail.com?subject='+encodeURIComponent('GameTrek reservation')+'&body='+encodeURIComponent(body)}
  $('send').disabled=false});
 }
