@@ -48,6 +48,7 @@ section{padding:72px 0}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 .hero p.lead{font-size:19px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
+.offer{margin:14px 0 0;padding:12px 14px;border:1px solid rgba(31,224,196,.45);border-radius:12px;background:rgba(31,224,196,.07);color:var(--ink);font-size:15px;line-height:1.45}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:15px;padding:0;margin:0;list-style:none}
 .facts li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:2px}
 .shot{border-radius:24px;overflow:hidden;background:#e9eaec;box-shadow:0 30px 60px rgba(0,0,0,.5)}
@@ -132,7 +133,7 @@ footer img{height:44px}
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1459722942540573&ev=PageView&noscript=1"></noscript>
 <script data-goatcounter="https://gametrek.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head><body>
-<div class="preview"><b style="color:var(--teal)">Pre-orders open.</b> Reserve a January Summit build for free. <a href="#req">Reserve yours</a></div>
+<div class="preview"><b style="color:var(--teal)">Early-bird offer:</b> the first 10 reservations get $200 off and free delivery in South Florida. <a href="#req">Reserve yours, free</a></div>
 <header><div class="wrap">
  <a href="#top" aria-label="GameTrek home"><img src="img/logo.svg" alt="GameTrek"></a>
  <nav><a class="opt" href="#features">Features</a><a class="opt" href="#design">Design yours</a><a class="opt" href="#specs">Specs</a><a class="opt" href="#price">Price</a><a href="#req">Order</a></nav>
@@ -146,7 +147,7 @@ footer img{height:44px}
   <h1>A full-size arcade cabinet, made for your room.</h1>
   <p class="lead">Summit is the first GameTrek cabinet, built to order in South Florida. It plays 14,000+ games from arcade and classic consoles. Two players, a screen that turns for upright games, a marquee that comes alive, and a phone app that runs it all. Delivered and set up at your door.</p>
   <div class="ctas"><a class="btn main" href="#req">Reserve yours, free</a><a class="btn ghost" href="#design">Design yours in 3D</a></div>
-  <ul class="facts"><li>From $2,699</li><li>Plays 14,000+ games</li><li>Free to reserve</li><li>Ready in 3–4 weeks</li><li>1-year warranty</li></ul>
+  <ul class="facts"><li>From $2,699</li><li>First 10 reservations: $200 off</li><li>Plays 14,000+ games</li><li>Free to reserve</li><li>Ready in 3–4 weeks</li><li>1-year warranty</li></ul>
  </div>
  <div><div class="shot"><img src="img/hero.jpg" alt="Summit cabinet in black with fire-coloured side stripes and yellow edging" width="1400" height="763"></div>
  <p class="note">Render of Summit with the Fire stripes.</p></div>
@@ -268,12 +269,13 @@ footer img{height:44px}
    <h3>Summit</h3>
    <div class="big">$2,699</div>
    <p style="margin:0">Plus sales tax.</p>
+   <p class="offer"><b>Early-bird:</b> the first 10 reservations pay <b>$2,499</b> and get free delivery and set-up in Broward, Palm Beach and Miami-Dade.</p>
    <ul class="list">
     <li>Full-size two-player cabinet<b>Included</b></li>
     <li>Rotating screen and live marquee<b>Included</b></li>
     <li>Phone app, records, Bluetooth music<b>Included</b></li>
     <li>Your stripe set and colours<b>+$150</b></li>
-    <li>Hand delivery and set-up: Broward, Palm Beach, Miami-Dade<b>+$150</b></li>
+    <li>Hand delivery and set-up: Broward, Palm Beach, Miami-Dade<b>+$150 (first 10 free)</b></li>
     <li>Hand delivery and set-up, elsewhere within 250 miles<b>Quoted</b></li>
     <li>More than 250 miles: freight shipping<b>Extra cost</b></li>
     <li>Warranty, parts and labour<b>1 year</b></li>
@@ -321,8 +323,9 @@ footer img{height:44px}
   <p class="tag">Pre-order</p>
   <h2>Reserve your Summit.</h2>
   <p>Reserving is free and holds your place in line. We'll reply within 1 business day to confirm your colours and delivery date. You pay a $200 deposit only when your build starts.</p>
+  <p class="offer"><b>Early-bird:</b> the first 10 reservations get $200 off and free delivery in South Florida (Broward, Palm Beach, Miami-Dade).</p>
   <div class="faq" style="margin-top:26px">
-   <details><summary>Where do you deliver?</summary><p>We hand-deliver and set up within 250 miles. Broward, Palm Beach and Miami-Dade are $150, and we quote the rest. More than 250 miles away, we can look into freight shipping for an extra cost.</p></details>
+   <details><summary>Where do you deliver?</summary><p>We hand-deliver and set up within 250 miles. Broward, Palm Beach and Miami-Dade are $150 (free for the first 10 reservations), and we quote the rest. More than 250 miles away, we can look into freight shipping for an extra cost.</p></details>
    <details><summary>Can I change my mind?</summary><p>Yes. A reservation is free and you can cancel any time before your build starts.</p></details>
    <details><summary>What if something breaks?</summary><p>Parts and labour are covered for a year. Most fixes are a quick visit or a part swap.</p></details>
    <details><summary>Does it need Wi-Fi?</summary><p>No. The phone app works without Wi-Fi. Wi-Fi is only needed for updates.</p></details>
@@ -372,19 +375,22 @@ function draw(){
 document.querySelector('#design').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;pick[b.dataset.k]=+b.dataset.i;draw()});
 draw();
 document.querySelectorAll('a[href="#req"]').forEach(a=>a.addEventListener('click',()=>{if(matchMedia('(pointer:fine)').matches)setTimeout(()=>$('f-name').focus({preventScroll:true}),700)}));
+function gc(path,title){try{window.goatcounter&&goatcounter.count({path:path,title:title,event:true})}catch(x){}}
+document.querySelectorAll('a[href="#req"]').forEach(a=>a.addEventListener('click',()=>gc('reserve-click','Reserve button clicked')));
+$('req').addEventListener('focusin',()=>gc('form-start','Started the reservation form'),{once:true});
 $('req').addEventListener('submit',async e=>{e.preventDefault();
  const say=t=>{$('sent').textContent=t;$('sent').style.display='inline'};
  if(!$('f-name').value.trim()){$('f-name').focus();return}
  if(!/^[^@\s<>"']+@[^@\s<>"']+\.[A-Za-z]{2,}$/.test($('f-contact').value.trim())){say('Please enter a valid email address.');$('f-contact').focus();return}
- const done=()=>{window.fbq&&fbq('track','Lead',{content_name:'Summit reservation',value:0,currency:'USD'});say('Reserved. Check your email, and we\'ll reply within 1 business day.');e.target.reset();draw()};
+ const done=()=>{gc('form-sent','Reservation sent');window.fbq&&fbq('track','Lead',{content_name:'Summit reservation',value:0,currency:'USD'});say('Reserved. Check your email, and we\'ll reply within 1 business day.');e.target.reset();draw()};
  $('send').disabled=true;say('Sending…');
- const f=new FormData(e.target);
+ const f=new FormData(e.target);f.set('message','[Early-bird: $200 off, free South Florida delivery] '+(f.get('message')||''));
  try{const r=await fetch('https://script.google.com/macros/s/AKfycbw8pHXJ2MF-B7YXV78vSt4EFVq-8CYUdYnNXLMMzV8ujWvOG5ZpmySvE4npZCpughagbA/exec',{method:'POST',body:f,signal:AbortSignal.timeout(15000)});const j=await r.json();
   if(j.success!==true)throw 0;done();$('send').disabled=false;return}catch(x){}
  const g=new FormData(e.target);g.append('access_key','ace134fd-4f37-471c-bf2d-c1662129ca86');g.append('subject','Summit reservation: '+$('f-name').value.trim());g.append('from_name','GameTrek website');
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:g,signal:AbortSignal.timeout(15000)});const j=await r.json();
-  if(!r.ok||String(j.success)!=='true')throw 0;window.fbq&&fbq('track','Lead',{content_name:'Summit reservation',value:0,currency:'USD'});say('Reserved. We\'ll reply within 1 business day.');e.target.reset();draw()}
- catch(x){const body=[...f].filter(([k])=>k!=='website').map(([k,v])=>k+': '+v).join('\n');
+  if(!r.ok||String(j.success)!=='true')throw 0;window.fbq&&fbq('track','Lead',{content_name:'Summit reservation',value:0,currency:'USD'});gc('form-sent','Reservation sent');say('Reserved. We\'ll reply within 1 business day.');e.target.reset();draw()}
+ catch(x){gc('form-failed','Reservation did not send');const body=[...f].filter(([k])=>k!=='website').map(([k,v])=>k+': '+v).join('\n');
   say('That didn\'t send. Opening your email instead.');location.href='mailto:cddesignss1@gmail.com?subject='+encodeURIComponent('Summit reservation')+'&body='+encodeURIComponent(body)}
  $('send').disabled=false});
 }
