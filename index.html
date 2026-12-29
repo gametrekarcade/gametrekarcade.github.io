@@ -375,9 +375,10 @@ function draw(){
 document.querySelector('#design').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;pick[b.dataset.k]=+b.dataset.i;draw()});
 draw();
 document.querySelectorAll('a[href="#req"]').forEach(a=>a.addEventListener('click',()=>{if(matchMedia('(pointer:fine)').matches)setTimeout(()=>$('f-name').focus({preventScroll:true}),700)}));
-function gc(path,title){try{window.goatcounter&&goatcounter.count({path:path,title:title,event:true})}catch(x){}}
+function gc(path,title){if(path==='form-sent')window.__gtSent=1;try{window.goatcounter&&goatcounter.count({path:path,title:title,event:true})}catch(x){}}
 document.querySelectorAll('a[href="#req"]').forEach(a=>a.addEventListener('click',()=>gc('reserve-click','Reserve button clicked')));
 $('req').addEventListener('focusin',()=>gc('form-start','Started the reservation form'),{once:true});
+(()=>{const F=$('req');if(!F)return;const seen=new Set();let last='',left=0;F.querySelectorAll('input:not([type=hidden]):not([name=website]),select,textarea').forEach(el=>{el.addEventListener('focus',()=>{last=el.name;if(!seen.has(el.name)){seen.add(el.name);gc('form-field-'+el.name,'Form: reached '+el.name)}});el.addEventListener('invalid',()=>gc('form-invalid-'+el.name,'Form: '+el.name+' was rejected'))});const sb=$('send');sb&&sb.addEventListener('click',()=>gc('form-submit-click','Form: pressed Reserve now'));const bye=()=>{if(last&&!window.__gtSent&&!left){left=1;gc('form-left-'+last,'Form: left without sending, last field '+last)}};addEventListener('pagehide',bye);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bye()})})();
 $('req').addEventListener('submit',async e=>{e.preventDefault();
  const say=t=>{$('sent').textContent=t;$('sent').style.display='inline'};
  if(!$('f-name').value.trim()){$('f-name').focus();return}
